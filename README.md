@@ -30,9 +30,9 @@ With the Neon Work plugin, the palette chosen in *Settings → Neon Work → Das
 | `- [n]` | Note | `- [d]` | Down |
 | `- [l]` | Location | `- [w]` | Win |
 | `- [i]` | Information | `- [k]` | Key |
-| `- [f]` | Fire | | |
+| `- [f]` | Fire | `- [~]` | Paused, maybe never (faint text) |
 
-Only `[x]` and `[-]` are crossed out; the others read as normal text. Turn the icons off with *Style Settings → Neon Work → Plain checkboxes*.
+Only `[x]` and `[-]` are crossed out; `[>]` and `[~]` are faint; the others read as normal text. Turn the icons off with *Style Settings → Neon Work → Plain checkboxes*.
 
 ## Speech bubbles
 

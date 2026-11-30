@@ -19,6 +19,7 @@ export const CHECKBOXES = [
   { ch: '/', icon: 'loader-circle', colour: 'var(--nd-accent)', label: 'In progress' },
   { ch: '?', icon: 'circle-help', colour: 'var(--nd-info)', label: 'Question' },
   { ch: '*', icon: 'star', colour: 'var(--nd-warn)', label: 'Star' },
+  { ch: '~', icon: 'infinity', colour: 'var(--nd-muted)', label: 'Paused, maybe never', text: 'faint' },
   { ch: '>', icon: 'arrow-right', colour: 'var(--nd-info)', label: 'Moved on (rescheduled)', text: 'faint' },
   { ch: '<', icon: 'calendar-clock', colour: 'var(--nd-info)', label: 'Scheduled' },
   { ch: 'n', icon: 'file-text', colour: 'var(--nd-info)', label: 'Note' },
