@@ -63,6 +63,8 @@ Turn them off with *Style Settings → Neon Work → No speech bubbles*.
 
 ## Releasing
 
+First time only: `./tools/setup-repo.sh` creates the GitHub repo (with its description and topics), adds it as `origin` and pushes `main`; it needs the GitHub CLI, signed in (`gh auth login`).
+
 Write `docs/release-notes/<version>.md`, commit, then `./tools/release.sh <version>` (x.y.z). It checks that `theme.css` is built from `src/`, sets the version in `manifest.json`, tags and pushes; GitHub Actions then makes the release with `theme.css` and `manifest.json` attached, which is what Obsidian installs.
 
 ## Licence
