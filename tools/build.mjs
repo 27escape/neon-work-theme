@@ -5,8 +5,10 @@
  * Run: node tools/build.mjs */
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const root = path.join(path.dirname(new URL(import.meta.url).pathname), '..');
+// fileURLToPath, not URL.pathname: a path with spaces stays readable (%20 isn't a folder name)
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const src = path.join(root, 'src');
 
 // ---- alternative checkboxes: the character between the brackets, the icon, its colour, and how the text looks
