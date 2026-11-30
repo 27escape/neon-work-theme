@@ -1,0 +1,55 @@
+# Neon Work — an Obsidian theme
+
+The companion theme to the [Neon Work](https://github.com/27escape/neon-work-obsidian) plugin: one palette for the whole app and the plugin's dashboard, alternative checkboxes, speech bubbles, and a choice of layouts. It also works without the plugin.
+
+## Palettes
+
+Nine palettes, each in light and dark: **Harbour** (deep sea blue, teal), **Ember** (charcoal, glowing orange), **Moss** (green-grey, sage), **Sandstone** (warm paper, terracotta), **Dusk** (violet night, magenta), **Terminal** (near black, phosphor green), **Glacier** (icy white and blue), **Orchard** (cream, apple red, leaf green) and **Neon** (hot pink and electric cyan). Every palette is checked for contrast: body text at least 12:1, muted text and links 4.5:1, accents 3:1.
+
+With the Neon Work plugin, the palette chosen in *Settings → Neon Work → Dashboard → Theme* colours the whole app. Without it, or to override it, choose a palette in *Style Settings → Neon Work → Palette*. Without either, the theme uses Harbour.
+
+## Layout
+
+*Style Settings → Neon Work → Layout* (with *Settings → Editor → Readable line length* on):
+
+- **Cosy:** a readable column (46rem) with comfortable spacing.
+- **Compact:** a wider column (62rem) and tighter spacing.
+- **Minimal:** the full width of the pane, narrow margins.
+
+## Alternative checkboxes
+
+| Type | Shows | Type | Shows |
+|---|---|---|---|
+| `- [!]` | Important | `- [I]` | Idea |
+| `- [-]` | Cancelled (crossed out) | `- [S]` | Amount |
+| `- [/]` | In progress | `- [p]` | Pro |
+| `- [?]` | Question | `- [c]` | Con |
+| `- [*]` | Star | `- [b]` | Bookmark |
+| `- [>]` | Moved on (rescheduled) | `- ["]` | Quote |
+| `- [<]` | Scheduled | `- [u]` | Up |
+| `- [n]` | Note | `- [d]` | Down |
+| `- [l]` | Location | `- [w]` | Win |
+| `- [i]` | Information | `- [k]` | Key |
+| `- [f]` | Fire | | |
+
+Only `[x]` and `[-]` are crossed out; the others read as normal text. Turn the icons off with *Style Settings → Neon Work → Plain checkboxes*.
+
+## Speech bubbles
+
+`- [0]` to `- [9]` make a conversation: each number is a speaker with a colour of its own, shown in a badge beside the bubble; odd numbers sit on the right.
+
+```markdown
+- [0] Are the servers ready for the pilot?
+- [1] Nearly: Docker is up, the database is next.
+- [0] Great, can we demo on Friday?
+```
+
+Turn them off with *Style Settings → Neon Work → No speech bubbles*.
+
+## Building
+
+`theme.css` is made from `src/` by `node tools/build.mjs`; edit `src/`, not `theme.css`. The palettes (`src/palettes.css`) come from the plugin repo, so the theme and the plugin always match: `node tools/palettes.mjs --theme ../neon-work-theme/src/palettes.css` there, then build here.
+
+## Licence
+
+MIT. The checkbox icons are from [Lucide](https://lucide.dev) (ISC licence). The alternative checkbox characters follow the convention many themes share; this theme's code is its own.

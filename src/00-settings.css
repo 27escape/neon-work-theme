@@ -1,0 +1,83 @@
+/* Neon Work — an Obsidian theme
+ * Companion to the Neon Work plugin: the plugin's palette (Settings → Neon Work → Dashboard → Theme) colours the
+ * whole app; without the plugin, or to override it, pick a palette in Style Settings.
+ * MIT licence. Icons from Lucide (ISC licence). https://github.com/27escape/neon-work-theme
+ * theme.css is built from src/ by tools/build.mjs: edit src/, not theme.css. */
+
+/* @settings
+name: Neon Work
+id: neon-work-theme
+settings:
+  -
+    id: nwt-colours
+    title: Colours
+    type: heading
+    level: 2
+    collapsed: false
+  -
+    id: nwt-palette
+    title: Palette
+    description: "Follow the Neon Work plugin's choice, or pick one here (it then wins over the plugin's)."
+    type: class-select
+    allowEmpty: false
+    default: nwt-follow
+    options:
+      - label: Follow the Neon Work plugin
+        value: nwt-follow
+      - label: Harbour (deep sea blue, teal)
+        value: nwt-palette-harbour
+      - label: Ember (charcoal, glowing orange)
+        value: nwt-palette-ember
+      - label: Moss (green-grey, sage)
+        value: nwt-palette-moss
+      - label: Sandstone (warm paper, terracotta)
+        value: nwt-palette-sandstone
+      - label: Dusk (violet night, magenta)
+        value: nwt-palette-dusk
+      - label: Terminal (near black, phosphor green)
+        value: nwt-palette-terminal
+      - label: Glacier (icy white and blue)
+        value: nwt-palette-glacier
+      - label: Orchard (cream, apple red, leaf green)
+        value: nwt-palette-orchard
+      - label: Neon (hot pink and electric cyan)
+        value: nwt-palette-neon
+  -
+    id: nwt-layout-heading
+    title: Layout
+    type: heading
+    level: 2
+    collapsed: false
+  -
+    id: nwt-layout
+    title: Layout
+    description: "Cosy: a readable column with comfortable spacing. Compact: a wider column, tighter spacing. Minimal: the full width of the pane, narrow margins."
+    type: class-select
+    allowEmpty: false
+    default: nwt-layout-cosy
+    options:
+      - label: Cosy
+        value: nwt-layout-cosy
+      - label: Compact
+        value: nwt-layout-compact
+      - label: Minimal
+        value: nwt-layout-minimal
+  -
+    id: nwt-features
+    title: Lists
+    type: heading
+    level: 2
+    collapsed: false
+  -
+    id: nwt-no-checkboxes
+    title: Plain checkboxes
+    description: "Turn off the icons for [!], [?], [*], [>] and the other alternative checkboxes."
+    type: class-toggle
+    default: false
+  -
+    id: nwt-no-bubbles
+    title: No speech bubbles
+    description: "Turn off speech bubbles: list items marked [0] to [9] (one speaker each; odd numbers on the right)."
+    type: class-toggle
+    default: false
+*/

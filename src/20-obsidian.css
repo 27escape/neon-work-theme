@@ -1,0 +1,75 @@
+/* ---- Obsidian's colours from the palette (--nd-* from palettes.css) ---- */
+body.theme-light,
+body.theme-dark {
+  --nwt-red: #c53c48;
+  --nwt-sel: color-mix(in srgb, var(--nd-accent) 24%, transparent);
+}
+body.theme-dark {
+  --nwt-red: #f0727b;
+}
+/* on body.theme-*: Obsidian sets these on .theme-dark / .theme-light, which a bare body rule would lose to */
+body.theme-light,
+body.theme-dark {
+  /* backgrounds and lines */
+  --background-primary: var(--nd-bg);
+  --background-primary-alt: var(--nd-surface);
+  --background-secondary: var(--nd-bg2);
+  --background-secondary-alt: var(--nd-surface);
+  --background-modifier-border: var(--nd-line);
+  --background-modifier-border-hover: var(--nd-line-strong);
+  --background-modifier-border-focus: var(--nd-accent);
+  --background-modifier-hover: color-mix(in srgb, var(--nd-text) 6%, transparent);
+  --background-modifier-active-hover: color-mix(in srgb, var(--nd-accent) 14%, transparent);
+  --background-modifier-form-field: var(--nd-surface2);
+  --titlebar-background: var(--nd-bg2);
+  --titlebar-background-focused: var(--nd-bg2);
+  --tab-container-background: var(--nd-bg2);
+  --ribbon-background: var(--nd-bg2);
+  --status-bar-background: var(--nd-bg2);
+  /* text */
+  --text-normal: var(--nd-text);
+  --text-muted: var(--nd-muted);
+  --text-faint: var(--nd-faint);
+  --text-accent: var(--nd-link);
+  --text-accent-hover: var(--nd-text);
+  --text-on-accent: var(--nd-on-accent);
+  --text-selection: var(--nwt-sel);
+  --text-error: var(--nwt-red);
+  --text-warning: var(--nd-warn);
+  --text-success: var(--nd-go);
+  /* controls */
+  --interactive-accent: var(--nd-accent);
+  --interactive-accent-hover: color-mix(in srgb, var(--nd-accent) 85%, var(--nd-text));
+  --interactive-normal: var(--nd-surface2);
+  --interactive-hover: color-mix(in srgb, var(--nd-surface2) 80%, var(--nd-text));
+  --color-accent: var(--nd-accent);
+  /* notes */
+  --link-color: var(--nd-link);
+  --link-color-hover: var(--nd-text);
+  --link-external-color: var(--nd-info);
+  --link-unresolved-color: var(--nd-muted);
+  --h1-color: var(--nd-text);
+  --h2-color: var(--nd-text);
+  --h3-color: var(--nd-text);
+  --h4-color: var(--nd-muted);
+  --h5-color: var(--nd-muted);
+  --h6-color: var(--nd-faint);
+  --tag-background: color-mix(in srgb, var(--nd-accent) 12%, transparent);
+  --tag-background-hover: color-mix(in srgb, var(--nd-accent) 20%, transparent);
+  --tag-color: var(--nd-link);
+  --tag-color-hover: var(--nd-text);
+  --checkbox-color: var(--nd-go);
+  --checkbox-color-hover: var(--nd-go);
+  --checkbox-marker-color: var(--nd-on-go);
+  --checkbox-border-color: var(--nd-muted);
+  --checkbox-border-color-hover: var(--nd-text);
+  --blockquote-border-color: var(--nd-accent);
+  --hr-color: var(--nd-line);
+  --code-background: var(--nd-surface2);
+  --table-border-color: var(--nd-line);
+  --table-header-background: var(--nd-surface2);
+}
+/* the active tab: a line in the accent colour */
+.workspace-tab-header.is-active {
+  box-shadow: inset 0 -2px 0 var(--nd-accent);
+}
