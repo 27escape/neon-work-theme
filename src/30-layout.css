@@ -1,6 +1,8 @@
 /* ---- Layout: Cosy (default), Compact, Minimal ----
  * --file-line-width is the readable column (when "Readable line length" is on in Settings → Editor);
- * --file-margins the space round the note. Minimal also uses the full width with readable line length on. */
+ * --file-margins the space round the note. Minimal also uses the full width with readable line length on.
+ * The Neon Work plugin's lifted writing window (a card round the note) reads --nwt-line-width (its own growing
+ * width when unset, as in Cosy), --nwt-card-pad (inside the card) and --nwt-pane-pad (round the card). */
 body {
   --file-line-width: 46rem;
   --file-margins: var(--size-4-8) var(--size-4-12);
@@ -12,12 +14,18 @@ body.nwt-layout-compact {
   --file-margins: var(--size-4-4) var(--size-4-6);
   --line-height-normal: 1.5;
   --p-spacing: 0.75rem;
+  --nwt-line-width: 62rem;
+  --nwt-card-pad: 28px;
+  --nwt-pane-pad: 16px;
 }
 body.nwt-layout-minimal {
   --file-line-width: 100%;
   --file-margins: var(--size-4-2) var(--size-4-3);
   --line-height-normal: 1.45;
   --p-spacing: 0.6rem;
+  --nwt-line-width: 100%;
+  --nwt-card-pad: 20px;
+  --nwt-pane-pad: 8px;
 }
 body.nwt-layout-minimal .markdown-source-view.mod-cm6.is-readable-line-width .cm-sizer,
 body.nwt-layout-minimal .markdown-preview-view.is-readable-line-width .markdown-preview-sizer {
