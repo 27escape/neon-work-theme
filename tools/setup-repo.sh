@@ -29,8 +29,12 @@ gh repo edit "$REPO" --description "$DESC" --add-topic "$TOPICS" >/dev/null
 echo "== origin"
 URL="https://github.com/$REPO.git"
 if git remote get-url origin >/dev/null 2>&1; then
-  [ "$(git remote get-url origin)" = "$URL" ] || fail "origin is $(git remote get-url origin), not $URL"
-  echo "   already set"
+  # https or ssh: either is fine, as long as it is this repo
+  CUR="$(git remote get-url origin)"
+  case "$CUR" in
+    "https://github.com/$REPO" | "https://github.com/$REPO.git" | "git@github.com:$REPO" | "git@github.com:$REPO.git") echo "   already set: $CUR" ;;
+    *) fail "origin is $CUR, not $REPO" ;;
+  esac
 else
   git remote add origin "$URL"
   echo "   $URL"
