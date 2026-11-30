@@ -22,6 +22,7 @@ With the Neon Work plugin, the palette chosen in *Settings → Neon Work → Das
 
 *Style Settings → Neon Work → Layout* (with *Settings → Editor → Readable line length* on):
 
+- **Loose:** a narrow column (38rem) with wide margins and airy spacing, for reading and long-form writing.
 - **Cosy:** a readable column (46rem) with comfortable spacing.
 - **Compact:** a wider column (62rem) and tighter spacing.
 - **Minimal:** the full width of the pane, narrow margins.

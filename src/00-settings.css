@@ -51,11 +51,13 @@ settings:
   -
     id: nwt-layout
     title: Layout
-    description: "Cosy: a readable column with comfortable spacing. Compact: a wider column, tighter spacing. Minimal: the full width of the pane, narrow margins."
+    description: "Loose: a narrow column with wide margins and airy spacing. Cosy: a readable column with comfortable spacing. Compact: a wider column, tighter spacing. Minimal: the full width of the pane, narrow margins."
     type: class-select
     allowEmpty: false
     default: nwt-layout-cosy
     options:
+      - label: Loose
+        value: nwt-layout-loose
       - label: Cosy
         value: nwt-layout-cosy
       - label: Compact
