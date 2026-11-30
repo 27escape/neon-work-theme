@@ -37,6 +37,12 @@ else
 fi
 
 echo "== push main"
+# a repo made on github.com can start with its own commit (a LICENSE or README): merge it in, keeping our files
+git fetch -q origin
+if git rev-parse -q --verify origin/main >/dev/null && ! git merge-base --is-ancestor origin/main HEAD; then
+  echo "   GitHub has commits we don't: merging them, keeping our versions of any file in both"
+  git merge -q --allow-unrelated-histories -X ours origin/main -m "Merge GitHub's initial commit (our files are kept)"
+fi
 git push -u origin main
 echo "== Done: https://github.com/$REPO"
 echo "   Next: ./tools/release.sh 1.0.0, then submit at https://community.obsidian.md"
