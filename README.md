@@ -2,6 +2,14 @@
 
 The companion theme to the [Neon Work](https://github.com/27escape/neon-work-obsidian) plugin: one palette for the whole app and the plugin's dashboard, alternative checkboxes, speech bubbles, and a choice of layouts. It also works without the plugin.
 
+![Neon Work theme](docs/screenshots/theme.png)
+
+## Install
+
+In Obsidian: *Settings → Appearance → Themes → Manage*, search for **Neon Work**, then *Install and use*. For the palette, layout and list options, install the **Style Settings** plugin too.
+
+By hand: download `theme.css` and `manifest.json` from the [latest release](https://github.com/27escape/neon-work-theme/releases/latest) into `<your vault>/.obsidian/themes/Neon Work/`, then choose Neon Work in *Settings → Appearance*.
+
 ## Palettes
 
 Nine palettes, each in light and dark: **Harbour** (deep sea blue, teal), **Ember** (charcoal, glowing orange), **Moss** (green-grey, sage), **Sandstone** (warm paper, terracotta), **Dusk** (violet night, magenta), **Terminal** (near black, phosphor green), **Glacier** (icy white and blue), **Orchard** (cream, apple red, leaf green) and **Neon** (hot pink and electric cyan). Every palette is checked for contrast: body text at least 12:1, muted text and links 4.5:1, accents 3:1.
@@ -49,6 +57,10 @@ Turn them off with *Style Settings → Neon Work → No speech bubbles*.
 ## Building
 
 `theme.css` is made from `src/` by `node tools/build.mjs`; edit `src/`, not `theme.css`. The palettes (`src/palettes.css`) come from the plugin repo, so the theme and the plugin always match: `node tools/palettes.mjs --theme ../neon-work-theme/src/palettes.css` there, then build here.
+
+## Releasing
+
+Write `docs/release-notes/<version>.md`, commit, then `./tools/release.sh <version>` (x.y.z). It checks that `theme.css` is built from `src/`, sets the version in `manifest.json`, tags and pushes; GitHub Actions then makes the release with `theme.css` and `manifest.json` attached, which is what Obsidian installs.
 
 ## Licence
 
