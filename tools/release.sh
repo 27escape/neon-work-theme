@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Release the Neon Work theme: ./tools/release.sh 1.0.0
+# Release the Neon Work theme: ./tools/release.sh 1.0.0   (--dry-run: the checks only, nothing changed)
 #   1. checks: a clean working tree, release notes for the version, theme.css built from src/
 #   2. the version in manifest.json (committed when it changes)
 #   3. an annotated tag on this commit, then push the branch and the tag
@@ -8,15 +8,28 @@
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 fail() { printf '\nStopped: %s\n' "$*" >&2; exit 1; }
-VERSION="${1:-}"
+VERSION=""
+DRY=0
+for a in "$@"; do
+  case "$a" in
+    --dry-run) DRY=1 ;;
+    -*) fail "unknown option $a (only --dry-run)" ;;
+    *) VERSION="$a" ;;
+  esac
+done
 [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || fail "give the version as x.y.z, e.g. ./tools/release.sh 1.0.0"
 BRANCH="$(git rev-parse --abbrev-ref HEAD)"
-echo "== Neon Work theme $VERSION (branch: $BRANCH)"
+echo "== Neon Work theme $VERSION (branch: $BRANCH)$([ "$DRY" = 1 ] && echo ', dry run')"
 [ -z "$(git status --porcelain)" ] || { git status --short; fail "the working tree has changes: commit them first"; }
 [ -f "docs/release-notes/$VERSION.md" ] || fail "no release notes: write docs/release-notes/$VERSION.md first"
 node tools/build.mjs
 git diff --quiet theme.css || fail "theme.css was out of date with src/: it is rebuilt now, commit it and run again"
 CURRENT="$(node -p "require('./manifest.json').version")"
+if [ "$DRY" = 1 ]; then
+  echo "   checks passed: clean tree, release notes, theme.css up to date"
+  echo "   would set manifest.json $CURRENT -> $VERSION, commit \"Release $VERSION\", tag $VERSION and push $BRANCH and the tag"
+  exit 0
+fi
 if [ "$CURRENT" != "$VERSION" ]; then
   node -e "const f='manifest.json',fs=require('fs'),m=JSON.parse(fs.readFileSync(f,'utf8'));m.version='$VERSION';fs.writeFileSync(f,JSON.stringify(m,null,2)+'\n')"
   git add manifest.json
