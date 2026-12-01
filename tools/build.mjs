@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Builds theme.css from src/: the parts in name order (00-settings, palettes, 20-obsidian, 30-layout…), then the
- * alternative checkboxes and speech bubbles made here from the table below and the Lucide icons in src/icons.
+ * alternative checkboxes, speech bubbles and folder colours made here from the tables below and the Lucide icons in src/icons.
  * src/palettes.css comes from the Neon Work plugin repo: node tools/palettes.mjs --theme ../neon-work-theme/src/palettes.css
  * Run: node tools/build.mjs */
 import fs from 'node:fs';
@@ -104,13 +104,31 @@ export function bubbleCss() {
   return out.join('\n');
 }
 
+/** Folder colours (1.1): each top-level folder in the file explorer takes the next of the speakers' colours (cycling
+ *  every ten); its subfolders and indent lines share it. Names: coloured folder names; blocks: the whole folder on a
+ *  tint of its colour as well. Style Settings: nwt-folders-off / -names (the default) / -blocks. */
+export function folderCss() {
+  const top = '.nav-files-container > div > .nav-folder';
+  const on = ['body:not(.nwt-folders-off)'];
+  const out = ['/* ---- folder colours (made by tools/build.mjs) ---- */'];
+  SPEAKERS.forEach((c, i) => out.push(`${top}:nth-child(10n + ${i + 1} of .nav-folder) {\n  --nwt-folder: ${c};\n}`));
+  out.push(`${on} ${top} {\n  --nav-indentation-guide-color: color-mix(in srgb, var(--nwt-folder) 45%, transparent);\n}`);
+  out.push(`${on} ${top} .nav-folder-title,\n${on} ${top} .nav-folder-title .nav-folder-collapse-indicator,\n${on} ${top} .nav-folder-title .collapse-icon {\n  color: var(--nwt-folder);\n}`);
+  out.push(`${on} ${top} .nav-folder-title:hover,\n${on} ${top} .nav-folder-title.is-active {\n  background-color: color-mix(in srgb, var(--nwt-folder) 14%, transparent);\n  color: var(--nwt-folder);\n}`);
+  out.push(`${on} ${top} > .nav-folder-title {\n  font-weight: 600;\n}`);
+  // blocks: the whole top-level folder on a tint of its colour
+  out.push(`body.nwt-folders-blocks ${top} {\n  background-color: color-mix(in srgb, var(--nwt-folder) 9%, transparent);\n  border-radius: var(--radius-m);\n  margin-block: 3px;\n}`);
+  out.push(`body.nwt-folders-blocks ${top} > .nav-folder-children {\n  padding-bottom: 4px;\n}`);
+  return out.join('\n');
+}
+
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].replace(/\\/g, '/').split('/').pop())) {
   const parts = fs
     .readdirSync(src)
     .filter((f) => f.endsWith('.css'))
     .sort((a, b) => (a === 'palettes.css' ? '10' : a).localeCompare(b === 'palettes.css' ? '10' : b));
   if (!parts.includes('palettes.css')) throw new Error('src/palettes.css is missing: make it with the plugin repo’s tools/palettes.mjs --theme');
-  const css = [...parts.map((f) => fs.readFileSync(path.join(src, f), 'utf8').trim()), checkboxCss(), bubbleCss()].join('\n\n') + '\n';
+  const css = [...parts.map((f) => fs.readFileSync(path.join(src, f), 'utf8').trim()), checkboxCss(), bubbleCss(), folderCss()].join('\n\n') + '\n';
   fs.writeFileSync(path.join(root, 'theme.css'), css);
-  console.log(`theme.css: ${parts.join(', ')} + checkboxes + bubbles (${Math.round(css.length / 1024)} KB)`);
+  console.log(`theme.css: ${parts.join(', ')} + checkboxes + bubbles + folders (${Math.round(css.length / 1024)} KB)`);
 }

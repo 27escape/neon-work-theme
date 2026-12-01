@@ -65,6 +65,26 @@ settings:
       - label: Minimal
         value: nwt-layout-minimal
   -
+    id: nwt-explorer
+    title: File explorer
+    type: heading
+    level: 2
+    collapsed: false
+  -
+    id: nwt-folders
+    title: Folder colours
+    description: "Each top-level folder in the file explorer gets a colour of its own, shared by everything inside it. Names: coloured folder names and indent lines. Blocks: each folder on a tint of its colour as well."
+    type: class-select
+    allowEmpty: false
+    default: nwt-folders-names
+    options:
+      - label: Names
+        value: nwt-folders-names
+      - label: Blocks
+        value: nwt-folders-blocks
+      - label: "Off"
+        value: nwt-folders-off
+  -
     id: nwt-features
     title: Lists
     type: heading
@@ -940,4 +960,60 @@ body:not(.nwt-no-bubbles) .markdown-source-view.mod-cm6 .HyperMD-task-line[data-
 }
 .markdown-rendered li.task-list-item[data-task="9"], .markdown-source-view.mod-cm6 .HyperMD-task-line[data-task="9"] {
   --nwt-speaker: var(--nd-cat-break);
+}
+
+/* ---- folder colours (made by tools/build.mjs) ---- */
+.nav-files-container > div > .nav-folder:nth-child(10n + 1 of .nav-folder) {
+  --nwt-folder: var(--nd-accent);
+}
+.nav-files-container > div > .nav-folder:nth-child(10n + 2 of .nav-folder) {
+  --nwt-folder: var(--nd-info);
+}
+.nav-files-container > div > .nav-folder:nth-child(10n + 3 of .nav-folder) {
+  --nwt-folder: var(--nd-go);
+}
+.nav-files-container > div > .nav-folder:nth-child(10n + 4 of .nav-folder) {
+  --nwt-folder: var(--nd-warn);
+}
+.nav-files-container > div > .nav-folder:nth-child(10n + 5 of .nav-folder) {
+  --nwt-folder: var(--nd-cat-school);
+}
+.nav-files-container > div > .nav-folder:nth-child(10n + 6 of .nav-folder) {
+  --nwt-folder: var(--nd-cat-admin);
+}
+.nav-files-container > div > .nav-folder:nth-child(10n + 7 of .nav-folder) {
+  --nwt-folder: var(--nd-cat-operations);
+}
+.nav-files-container > div > .nav-folder:nth-child(10n + 8 of .nav-folder) {
+  --nwt-folder: var(--nd-cat-over);
+}
+.nav-files-container > div > .nav-folder:nth-child(10n + 9 of .nav-folder) {
+  --nwt-folder: var(--nd-link);
+}
+.nav-files-container > div > .nav-folder:nth-child(10n + 10 of .nav-folder) {
+  --nwt-folder: var(--nd-cat-break);
+}
+body:not(.nwt-folders-off) .nav-files-container > div > .nav-folder {
+  --nav-indentation-guide-color: color-mix(in srgb, var(--nwt-folder) 45%, transparent);
+}
+body:not(.nwt-folders-off) .nav-files-container > div > .nav-folder .nav-folder-title,
+body:not(.nwt-folders-off) .nav-files-container > div > .nav-folder .nav-folder-title .nav-folder-collapse-indicator,
+body:not(.nwt-folders-off) .nav-files-container > div > .nav-folder .nav-folder-title .collapse-icon {
+  color: var(--nwt-folder);
+}
+body:not(.nwt-folders-off) .nav-files-container > div > .nav-folder .nav-folder-title:hover,
+body:not(.nwt-folders-off) .nav-files-container > div > .nav-folder .nav-folder-title.is-active {
+  background-color: color-mix(in srgb, var(--nwt-folder) 14%, transparent);
+  color: var(--nwt-folder);
+}
+body:not(.nwt-folders-off) .nav-files-container > div > .nav-folder > .nav-folder-title {
+  font-weight: 600;
+}
+body.nwt-folders-blocks .nav-files-container > div > .nav-folder {
+  background-color: color-mix(in srgb, var(--nwt-folder) 9%, transparent);
+  border-radius: var(--radius-m);
+  margin-block: 3px;
+}
+body.nwt-folders-blocks .nav-files-container > div > .nav-folder > .nav-folder-children {
+  padding-bottom: 4px;
 }

@@ -65,6 +65,26 @@ settings:
       - label: Minimal
         value: nwt-layout-minimal
   -
+    id: nwt-explorer
+    title: File explorer
+    type: heading
+    level: 2
+    collapsed: false
+  -
+    id: nwt-folders
+    title: Folder colours
+    description: "Each top-level folder in the file explorer gets a colour of its own, shared by everything inside it. Names: coloured folder names and indent lines. Blocks: each folder on a tint of its colour as well."
+    type: class-select
+    allowEmpty: false
+    default: nwt-folders-names
+    options:
+      - label: Names
+        value: nwt-folders-names
+      - label: Blocks
+        value: nwt-folders-blocks
+      - label: "Off"
+        value: nwt-folders-off
+  -
     id: nwt-features
     title: Lists
     type: heading

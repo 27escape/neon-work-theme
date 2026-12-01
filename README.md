@@ -57,6 +57,10 @@ Only `[x]` and `[-]` are crossed out; `[>]` and `[~]` are faint; the others read
 
 Turn them off with *Style Settings → Neon Work → No speech bubbles*.
 
+## Folder colours
+
+Each top-level folder in the file explorer gets a colour of its own, taken in turn from the speech bubbles' ten colours, and everything inside it (subfolders, indent lines) shares it. *Style Settings → Neon Work → File explorer → Folder colours*: **Names** colours the folder names and indent lines (the default), **Blocks** also sets each folder on a tint of its colour, and **Off** leaves the explorer plain. The colours follow your palette.
+
 ## Building
 
 `theme.css` is made from `src/` by `node tools/build.mjs`; edit `src/`, not `theme.css`. The palettes (`src/palettes.css`) come from the plugin repo, so the theme and the plugin always match: `node tools/palettes.mjs --theme ../neon-work-theme/src/palettes.css` there, then build here.
