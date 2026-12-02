@@ -69,7 +69,7 @@ Each top-level folder in the file explorer gets a colour of its own, taken in tu
 
 First time only: `./tools/setup-repo.sh` creates the GitHub repo (with its description and topics), adds it as `origin` and pushes `main`; it needs the GitHub CLI, signed in (`gh auth login`).
 
-Write `docs/release-notes/<version>.md`, commit, then `./tools/release.sh <version>` (x.y.z). It checks that `theme.css` is built from `src/`, sets the version in `manifest.json`, tags and pushes; GitHub Actions then makes the release with `theme.css` and `manifest.json` attached, which is what Obsidian installs.
+Write `docs/release-notes/<version>.md`, commit, then `./tools/release.sh patch` (or `minor`, `major`, or a version x.y.z; `--dry-run` to check first). It checks that `theme.css` is built from `src/`, sets the version in `manifest.json`, tags and pushes; GitHub Actions then makes the release with `theme.css` and `manifest.json` attached, which is what Obsidian installs. `./tools/release.sh current` shows where releases stand; `./tools/release.sh retry` starts GitHub's side again if its run failed. `--help` for the rest.
 
 ## Licence
 
