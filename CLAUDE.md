@@ -13,7 +13,8 @@ An Obsidian theme, companion to the Neon Work plugin (`../neon-work-obsidian`). 
 - `node tools/dom-check.mjs` (`npm install --no-save playwright && npx playwright install chromium` first) loads `theme.css` onto `test/fixtures/obsidian.html`, a copy of those parts of Obsidian's pages, and checks folder colours, alternative checkboxes and speech bubbles in both views, and the three Style Settings switches.
 
 ## After an Obsidian update
-Last checked against Obsidian: *not recorded yet: add the version here the next time you check.*
+The theme is checked against the latest public release of Obsidian (not early-access builds).
+Latest public release: **1.15.0** (2 November 2026). Last checked against: *not yet: check 1.15.0, then record it here.* (1.16.0 is in early access: it renames the note views, so check again when it goes public.)
 1. Open a note with alternative checkboxes (`[!]`, `[?]`…) and speech bubbles (`[1]`, `[2]`) in Reading view and Live Preview, and look at the file explorer's folder colours.
 2. If something looks wrong, refresh `test/fixtures/obsidian.html` from Obsidian's developer tools (how: at the top of that file) and run `node tools/dom-check.mjs`: it says which part no longer matches.
 3. Record the version above.
