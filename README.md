@@ -3,7 +3,7 @@
 The companion theme to the [Neon Work](https://github.com/27escape/neon-work-obsidian) plugin: one palette for the whole app and the plugin's dashboard, alternative checkboxes, speech bubbles, and a choice of layouts. It also works without the plugin.
 
 > [!NOTE]
-> **1.1.2:** every palette a shade darker, in light and dark mode (contrast kept), matching the Neon Work plugin. See [the release notes](docs/release-notes/1.1.2.md).
+> **1.1.2:** every palette a shade darker; callouts, highlights, the graph and errors follow the palette; a tidy-up of the theme's shared values, with checks for every release. See [the release notes](docs/release-notes/1.1.2.md).
 >
 > **1.1.1:** softer light backgrounds in every palette (half the tint, contrast kept), matching the Neon Work plugin. See [the release notes](docs/release-notes/1.1.1.md).
 >
@@ -70,13 +70,13 @@ Each top-level folder in the file explorer gets a colour of its own, taken in tu
 
 ## Building
 
-`theme.css` is made from `src/` by `node tools/build.mjs`; edit `src/`, not `theme.css`. The palettes (`src/palettes.css`) come from the plugin repo, so the theme and the plugin always match: `node tools/palettes.mjs --theme ../neon-work-theme/src/palettes.css` there, then build here.
+`theme.css` is made from `src/` by `node tools/build.mjs`; edit `src/`, not `theme.css`. The palettes (`src/palettes.css`) come from the plugin repo, so the theme and the plugin always match: `node tools/palettes.mjs --theme ../neon-work-theme/src/palettes.css` there, then build here. `node tools/check.mjs` checks the theme (built from `src/`, palettes in step with the plugin's, Style Settings, icons, and colours, tints and rounding taken from the shared values) and `node --test test/*.test.mjs` runs its tests; `node tools/check.mjs --selectors` lists the parts of Obsidian's own pages the theme relies on, and `node tools/dom-check.mjs` (needs Playwright) checks the theme against a copy of them in a browser.
 
 ## Releasing
 
 First time only: `./tools/setup-repo.sh` creates the GitHub repo (with its description and topics), adds it as `origin` and pushes `main`; it needs the GitHub CLI, signed in (`gh auth login`).
 
-Write `docs/release-notes/<version>.md`, commit, then `./tools/release.sh patch` (or `minor`, `major`, or a version x.y.z; `--dry-run` to check first). It checks that `theme.css` is built from `src/`, sets the version in `manifest.json`, tags and pushes; GitHub Actions then makes the release with `theme.css` and `manifest.json` attached, which is what Obsidian installs. `./tools/release.sh current` shows where releases stand; `./tools/release.sh retry` starts GitHub's side again if its run failed. `--help` for the rest.
+Write `docs/release-notes/<version>.md`, commit, then `./tools/release.sh patch` (or `minor`, `major`, or a version x.y.z; `--dry-run` to check first). It checks that `theme.css` is built from `src/` and runs the checks and tests, sets the version in `manifest.json`, tags and pushes; GitHub Actions then makes the release with `theme.css` and `manifest.json` attached, which is what Obsidian installs. `./tools/release.sh current` shows where releases stand; `./tools/release.sh retry` starts GitHub's side again if its run failed. `--help` for the rest.
 
 ## Licence
 

@@ -1,0 +1,42 @@
+<!-- The parts of Obsidian's pages the theme styles, as Obsidian draws them: the file explorer, a task list in Reading
+     view, and task lines in the editor (Live Preview). tools/dom-check.mjs loads theme.css onto this page.
+     To bring it up to date after an Obsidian update: open the developer tools in Obsidian (Ctrl+Shift+I, or
+     Cmd+Option+I on a Mac), find the same parts (a top-level folder, a [!] task and a [1] task in each view), copy
+     their HTML (right-click, Copy, Copy outerHTML) and replace the matching part below; keep the data-check names. -->
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><style>/* Obsidian's base sizes the theme uses */
+body { --size-2-1: 2px; --size-2-2: 4px; --size-4-2: 8px; --radius-s: 4px; --radius-m: 8px; --radius-l: 12px; --font-semibold: 600; --font-interface: sans-serif; }
+input.task-list-item-checkbox { position: relative; width: 16px; height: 16px; }
+input.task-list-item-checkbox::after { content: ""; position: absolute; }
+</style></head>
+<body class="theme-light">
+  <div class="nav-files-container">
+    <div>
+      <div class="tree-item nav-folder" data-check="folder-1">
+        <div class="tree-item-self nav-folder-title is-clickable" data-path="Projects"><div class="tree-item-icon collapse-icon nav-folder-collapse-indicator"></div><div class="tree-item-inner nav-folder-title-content">Projects</div></div>
+        <div class="tree-item-children nav-folder-children"></div>
+      </div>
+      <div class="tree-item nav-folder" data-check="folder-2">
+        <div class="tree-item-self nav-folder-title is-clickable" data-path="Areas"><div class="tree-item-icon collapse-icon nav-folder-collapse-indicator"></div><div class="tree-item-inner nav-folder-title-content">Areas</div></div>
+        <div class="tree-item-children nav-folder-children"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="markdown-preview-view markdown-rendered">
+    <ul class="contains-task-list">
+      <li data-task="!" class="task-list-item is-checked" data-check="read-important"><input data-task="!" checked="" type="checkbox" class="task-list-item-checkbox">Important</li>
+      <li data-task="1" class="task-list-item is-checked" data-check="read-speaker-1"><input data-task="1" checked="" type="checkbox" class="task-list-item-checkbox">Speaker one, on the right</li>
+      <li data-task="2" class="task-list-item is-checked" data-check="read-speaker-2"><input data-task="2" checked="" type="checkbox" class="task-list-item-checkbox">Speaker two, on the left</li>
+    </ul>
+  </div>
+
+  <div class="markdown-source-view cm-s-obsidian mod-cm6 is-live-preview">
+    <div class="cm-content">
+      <div class="HyperMD-list-line HyperMD-list-line-1 HyperMD-task-line cm-line" data-task="!" data-check="edit-important"><label class="task-list-label"><input class="task-list-item-checkbox" type="checkbox" data-task="!" checked=""></label><span class="cm-list-1">Important</span></div>
+      <div class="HyperMD-list-line HyperMD-list-line-1 HyperMD-task-line cm-line" data-task="1" data-check="edit-speaker-1"><label class="task-list-label"><input class="task-list-item-checkbox" type="checkbox" data-task="1" checked=""></label><span class="cm-list-1">Speaker one</span></div>
+    </div>
+  </div>
+</body>
+</html>

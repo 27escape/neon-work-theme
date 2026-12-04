@@ -14,7 +14,7 @@ const src = path.join(root, 'src');
 // ---- alternative checkboxes: the character between the brackets, the icon, its colour, and how the text looks
 // text: 'strike' (crossed out and faint), 'faint', or normal
 export const CHECKBOXES = [
-  { ch: '!', icon: 'circle-alert', colour: 'var(--nwt-red)', label: 'Important' },
+  { ch: '!', icon: 'circle-alert', colour: 'var(--nd-danger)', label: 'Important' },
   { ch: '-', icon: 'minus', colour: 'var(--nd-faint)', label: 'Cancelled', text: 'strike' },
   { ch: '/', icon: 'loader-circle', colour: 'var(--nd-accent)', label: 'In progress' },
   { ch: '?', icon: 'circle-help', colour: 'var(--nd-info)', label: 'Question' },
@@ -23,22 +23,22 @@ export const CHECKBOXES = [
   { ch: '>', icon: 'arrow-right', colour: 'var(--nd-info)', label: 'Moved on (rescheduled)', text: 'faint' },
   { ch: '<', icon: 'calendar-clock', colour: 'var(--nd-info)', label: 'Scheduled' },
   { ch: 'n', icon: 'file-text', colour: 'var(--nd-info)', label: 'Note' },
-  { ch: 'l', icon: 'map-pin', colour: 'var(--nwt-red)', label: 'Location' },
+  { ch: 'l', icon: 'map-pin', colour: 'var(--nd-danger)', label: 'Location' },
   { ch: 'i', icon: 'info', colour: 'var(--nd-info)', label: 'Information' },
   { ch: 'I', icon: 'lightbulb', colour: 'var(--nd-warn)', label: 'Idea' },
   { ch: 'S', icon: 'dollar-sign', colour: 'var(--nd-go)', label: 'Amount' },
   { ch: 'p', icon: 'thumbs-up', colour: 'var(--nd-go)', label: 'Pro' },
-  { ch: 'c', icon: 'thumbs-down', colour: 'var(--nwt-red)', label: 'Con' },
+  { ch: 'c', icon: 'thumbs-down', colour: 'var(--nd-danger)', label: 'Con' },
   { ch: 'b', icon: 'bookmark', colour: 'var(--nd-accent)', label: 'Bookmark' },
   { ch: '"', icon: 'quote', colour: 'var(--nd-muted)', label: 'Quote' },
   { ch: 'u', icon: 'arrow-up', colour: 'var(--nd-go)', label: 'Up' },
-  { ch: 'd', icon: 'arrow-down', colour: 'var(--nwt-red)', label: 'Down' },
+  { ch: 'd', icon: 'arrow-down', colour: 'var(--nd-danger)', label: 'Down' },
   { ch: 'w', icon: 'trophy', colour: 'var(--nd-warn)', label: 'Win' },
   { ch: 'k', icon: 'key', colour: 'var(--nd-warn)', label: 'Key' },
-  { ch: 'f', icon: 'flame', colour: 'var(--nwt-red)', label: 'Fire' },
+  { ch: 'f', icon: 'flame', colour: 'var(--nd-danger)', label: 'Fire' },
 ];
-// speech bubbles: [0] to [9], one colour per speaker; odd numbers sit on the right
-export const SPEAKERS = ['var(--nd-accent)', 'var(--nd-info)', 'var(--nd-go)', 'var(--nd-warn)', 'var(--nd-cat-school)', 'var(--nd-cat-admin)', 'var(--nd-cat-operations)', 'var(--nd-cat-over)', 'var(--nd-link)', 'var(--nd-cat-break)'];
+// colours used in turn: the speech bubbles [0] to [9] (one per speaker) and the folder colours (one per top-level folder)
+export const SERIES = ['var(--nd-accent)', 'var(--nd-info)', 'var(--nd-go)', 'var(--nd-warn)', 'var(--nd-cat-school)', 'var(--nd-cat-admin)', 'var(--nd-cat-operations)', 'var(--nd-cat-over)', 'var(--nd-link)', 'var(--nd-cat-break)'];
 
 /** An icon as a data: URL for a CSS mask (strokes in black, so the mask is opaque where they are). */
 export function iconUrl(name) {
@@ -89,46 +89,56 @@ export function bubbleCss() {
   const read = digits.map((d) => `.markdown-rendered li.task-list-item[data-task="${d}"]`);
   const edit = digits.map((d) => `.markdown-source-view.mod-cm6 .HyperMD-task-line[data-task="${d}"]`);
   // reading view: the item is a bubble with the speaker's number in a badge; odd numbers on the right
-  out.push(`${off('nwt-no-bubbles', read)} {\n  list-style: none;\n  position: relative;\n  width: fit-content;\n  max-width: 80%;\n  margin: 0.45em 0 0.45em 2.4em;\n  padding: 0.45em 0.9em;\n  border-radius: 14px 14px 14px 4px;\n  background: color-mix(in srgb, var(--nwt-speaker) 16%, var(--background-primary));\n  border: 1px solid color-mix(in srgb, var(--nwt-speaker) 40%, transparent);\n  color: var(--text-normal);\n  text-decoration: none;\n}`);
+  out.push(`${off('nwt-no-bubbles', read)} {\n  list-style: none;\n  position: relative;\n  width: fit-content;\n  max-width: 80%;\n  margin: 0.45em 0 0.45em 2.4em;\n  padding: 0.45em 0.9em;\n  border-radius: var(--nwt-radius-bubble) var(--nwt-radius-bubble) var(--nwt-radius-bubble) var(--nwt-radius-tail);\n  background: color-mix(in srgb, var(--nwt-speaker) var(--nwt-tint-soft), var(--background-primary));\n  border: 1px solid color-mix(in srgb, var(--nwt-speaker) var(--nwt-tint-strong), transparent);\n  color: var(--text-normal);\n  text-decoration: none;\n}`);
   out.push(`${off('nwt-no-bubbles', read.map((s) => `${s} > input.task-list-item-checkbox`))} {\n  display: none;\n}`);
-  out.push(`${off('nwt-no-bubbles', read.map((s) => `${s}::before`))} {\n  content: attr(data-task);\n  position: absolute;\n  left: -2.2em;\n  bottom: 0;\n  width: 1.7em;\n  height: 1.7em;\n  border-radius: 50%;\n  display: grid;\n  place-items: center;\n  font: 600 0.8em/1 var(--font-interface);\n  color: var(--background-primary);\n  background: var(--nwt-speaker);\n}`);
+  out.push(`${off('nwt-no-bubbles', read.map((s) => `${s}::before`))} {\n  content: attr(data-task);\n  position: absolute;\n  left: -2.2em;\n  bottom: 0;\n  width: 1.7em;\n  height: 1.7em;\n  border-radius: 50%;\n  display: grid;\n  place-items: center;\n  font: var(--font-semibold) 0.8em/1 var(--font-interface);\n  color: var(--background-primary);\n  background: var(--nwt-speaker);\n}`);
   const odd = digits.filter((d) => +d % 2).map((d) => `.markdown-rendered li.task-list-item[data-task="${d}"]`);
-  out.push(`${off('nwt-no-bubbles', odd)} {\n  margin-left: auto;\n  margin-right: 2.4em;\n  border-radius: 14px 14px 4px 14px;\n}`);
+  out.push(`${off('nwt-no-bubbles', odd)} {\n  margin-left: auto;\n  margin-right: 2.4em;\n  border-radius: var(--nwt-radius-bubble) var(--nwt-radius-bubble) var(--nwt-radius-tail) var(--nwt-radius-bubble);\n}`);
   out.push(`${off('nwt-no-bubbles', odd.map((s) => `${s}::before`))} {\n  left: auto;\n  right: -2.2em;\n}`);
   // the editor: a tinted line, and the checkbox shows the speaker's number
-  out.push(`${off('nwt-no-bubbles', edit)} {\n  background: color-mix(in srgb, var(--nwt-speaker) 14%, transparent);\n  border-radius: 8px;\n  text-decoration: none;\n  color: var(--text-normal);\n}`);
+  out.push(`${off('nwt-no-bubbles', edit)} {\n  background: color-mix(in srgb, var(--nwt-speaker) var(--nwt-tint-soft), transparent);\n  border-radius: var(--radius-m);\n  text-decoration: none;\n  color: var(--text-normal);\n}`);
   const ebox = edit.map((s) => `${s} input.task-list-item-checkbox`);
   out.push(`${off('nwt-no-bubbles', ebox)} {\n  background-color: var(--nwt-speaker);\n  border-color: transparent;\n  border-radius: 50%;\n}`);
-  out.push(`${off('nwt-no-bubbles', ebox.map((s) => `${s}::after`))} {\n  -webkit-mask-image: none;\n  mask-image: none;\n  background: none;\n  content: attr(data-task);\n  position: absolute;\n  inset: 0;\n  display: grid;\n  place-items: center;\n  font: 600 0.7em/1 var(--font-interface);\n  color: var(--background-primary);\n  transform: none;\n}`);
-  digits.forEach((d, i) => out.push(`.markdown-rendered li.task-list-item[data-task="${d}"], .markdown-source-view.mod-cm6 .HyperMD-task-line[data-task="${d}"] {\n  --nwt-speaker: ${SPEAKERS[i]};\n}`));
+  out.push(`${off('nwt-no-bubbles', ebox.map((s) => `${s}::after`))} {\n  -webkit-mask-image: none;\n  mask-image: none;\n  background: none;\n  content: attr(data-task);\n  position: absolute;\n  inset: 0;\n  display: grid;\n  place-items: center;\n  font: var(--font-semibold) 0.7em/1 var(--font-interface);\n  color: var(--background-primary);\n  transform: none;\n}`);
+  digits.forEach((d, i) => out.push(`.markdown-rendered li.task-list-item[data-task="${d}"], .markdown-source-view.mod-cm6 .HyperMD-task-line[data-task="${d}"] {\n  --nwt-speaker: ${SERIES[i]};\n}`));
   return out.join('\n');
 }
 
-/** Folder colours (1.1): each top-level folder in the file explorer takes the next of the speakers' colours (cycling
+/** Folder colours (1.1): each top-level folder in the file explorer takes the next of the SERIES colours (cycling
  *  every ten); its subfolders and indent lines share it. Names: coloured folder names; blocks: the whole folder on a
  *  tint of its colour as well. Style Settings: nwt-folders-off / -names (the default) / -blocks. */
 export function folderCss() {
   const top = '.nav-files-container > div > .nav-folder';
   const on = ['body:not(.nwt-folders-off)'];
   const out = ['/* ---- folder colours (made by tools/build.mjs) ---- */'];
-  SPEAKERS.forEach((c, i) => out.push(`${top}:nth-child(10n + ${i + 1} of .nav-folder) {\n  --nwt-folder: ${c};\n}`));
-  out.push(`${on} ${top} {\n  --nav-indentation-guide-color: color-mix(in srgb, var(--nwt-folder) 45%, transparent);\n}`);
+  SERIES.forEach((c, i) => out.push(`${top}:nth-child(10n + ${i + 1} of .nav-folder) {\n  --nwt-folder: ${c};\n}`));
+  out.push(`${on} ${top} {\n  --nav-indentation-guide-color: color-mix(in srgb, var(--nwt-folder) var(--nwt-tint-strong), transparent);\n}`);
   out.push(`${on} ${top} .nav-folder-title,\n${on} ${top} .nav-folder-title .nav-folder-collapse-indicator,\n${on} ${top} .nav-folder-title .collapse-icon {\n  color: var(--nwt-folder);\n}`);
-  out.push(`${on} ${top} .nav-folder-title:hover,\n${on} ${top} .nav-folder-title.is-active {\n  background-color: color-mix(in srgb, var(--nwt-folder) 14%, transparent);\n  color: var(--nwt-folder);\n}`);
-  out.push(`${on} ${top} > .nav-folder-title {\n  font-weight: 600;\n}`);
+  out.push(`${on} ${top} .nav-folder-title:hover,\n${on} ${top} .nav-folder-title.is-active {\n  background-color: color-mix(in srgb, var(--nwt-folder) var(--nwt-tint-soft), transparent);\n  color: var(--nwt-folder);\n}`);
+  out.push(`${on} ${top} > .nav-folder-title {\n  font-weight: var(--font-semibold);\n}`);
   // blocks: the whole top-level folder on a tint of its colour
-  out.push(`body.nwt-folders-blocks ${top} {\n  background-color: color-mix(in srgb, var(--nwt-folder) 9%, transparent);\n  border-radius: var(--radius-m);\n  margin-block: 3px;\n}`);
-  out.push(`body.nwt-folders-blocks ${top} > .nav-folder-children {\n  padding-bottom: 4px;\n}`);
+  out.push(`body.nwt-folders-blocks ${top} {\n  background-color: color-mix(in srgb, var(--nwt-folder) var(--nwt-tint-subtle), transparent);\n  border-radius: var(--radius-m);\n  margin-block: var(--size-2-1);\n}`);
+  out.push(`body.nwt-folders-blocks ${top} > .nav-folder-children {\n  padding-bottom: var(--size-2-2);\n}`);
   return out.join('\n');
 }
 
-if (process.argv[1] && import.meta.url.endsWith(process.argv[1].replace(/\\/g, '/').split('/').pop())) {
-  const parts = fs
+/** The source parts in build order: 00-settings, palettes, 20-obsidian, 30-layout… */
+export function cssParts() {
+  return fs
     .readdirSync(src)
     .filter((f) => f.endsWith('.css'))
     .sort((a, b) => (a === 'palettes.css' ? '10' : a).localeCompare(b === 'palettes.css' ? '10' : b));
+}
+
+/** theme.css as the build makes it (tools/check.mjs compares it with the file). */
+export function buildCss() {
+  const parts = cssParts();
   if (!parts.includes('palettes.css')) throw new Error('src/palettes.css is missing: make it with the plugin repo’s tools/palettes.mjs --theme');
-  const css = [...parts.map((f) => fs.readFileSync(path.join(src, f), 'utf8').trim()), checkboxCss(), bubbleCss(), folderCss()].join('\n\n') + '\n';
+  return [...parts.map((f) => fs.readFileSync(path.join(src, f), 'utf8').trim()), checkboxCss(), bubbleCss(), folderCss()].join('\n\n') + '\n';
+}
+
+if (process.argv[1] && import.meta.url.endsWith(process.argv[1].replace(/\\/g, '/').split('/').pop())) {
+  const css = buildCss();
   fs.writeFileSync(path.join(root, 'theme.css'), css);
-  console.log(`theme.css: ${parts.join(', ')} + checkboxes + bubbles + folders (${Math.round(css.length / 1024)} KB)`);
+  console.log(`theme.css: ${cssParts().join(', ')} + checkboxes + bubbles + folders (${Math.round(css.length / 1024)} KB)`);
 }

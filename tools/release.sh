@@ -19,7 +19,8 @@
 #
 # Needs docs/release-notes/VERSION.md (its text becomes the GitHub release notes) and a GitHub remote "origin"
 # (tools/setup-repo.sh sets that up).
-#   1. checks: a clean working tree, the release notes, theme.css built from src/ (tools/build.mjs)
+#   1. checks: a clean working tree, the release notes, theme.css built from src/ (tools/build.mjs), tools/check.mjs
+#      (palettes in step with the plugin's, Style Settings, icons, shared values) and the tests
 #   2. the version in manifest.json (only when VERSION differs)
 #   3. an annotated tag VERSION on this commit
 #   4. push the branch and the tag to origin
@@ -212,6 +213,12 @@ echo "   release notes: $NOTES"
 node tools/build.mjs | sed 's/^/   /'
 git diff --quiet theme.css || fail "theme.css was out of date with src/: it is rebuilt now; commit it and run again"
 echo "   theme.css is built from src/"
+# the theme's checks (palettes in step with the plugin's, Style Settings, icons, shared values) and its tests
+node tools/check.mjs >"${TMPDIR:-/tmp}/nwt-release-check.txt" 2>&1 || { sed 's/^/   /' "${TMPDIR:-/tmp}/nwt-release-check.txt"; fail "tools/check.mjs found problems"; }
+grep -E '^note:' "${TMPDIR:-/tmp}/nwt-release-check.txt" | sed 's/^/   /' || true
+echo "   check passed"
+node --test --test-reporter=tap test/*.test.mjs >"${TMPDIR:-/tmp}/nwt-release-tests.txt" 2>&1 || { grep -E '^not ok|^# (pass|fail)' "${TMPDIR:-/tmp}/nwt-release-tests.txt" || true; fail "tests failed (all output: ${TMPDIR:-/tmp}/nwt-release-tests.txt)"; }
+grep -E '^# (pass|fail)' "${TMPDIR:-/tmp}/nwt-release-tests.txt" | sed 's/^/   /' || true
 
 # ---- 2. the version
 if [ "$CURRENT" != "$VERSION" ]; then

@@ -9,7 +9,7 @@ name: Neon Work
 id: neon-work-theme
 settings:
   -
-    id: nwt-colours
+    id: nwt-heading-colours
     title: Colours
     type: heading
     level: 2
@@ -43,7 +43,7 @@ settings:
       - label: Neon (hot pink and electric cyan)
         value: nwt-palette-neon
   -
-    id: nwt-layout-heading
+    id: nwt-heading-layout
     title: Layout
     type: heading
     level: 2
@@ -65,7 +65,7 @@ settings:
       - label: Minimal
         value: nwt-layout-minimal
   -
-    id: nwt-explorer
+    id: nwt-heading-explorer
     title: File explorer
     type: heading
     level: 2
@@ -85,7 +85,7 @@ settings:
       - label: "Off"
         value: nwt-folders-off
   -
-    id: nwt-features
+    id: nwt-heading-lists
     title: Lists
     type: heading
     level: 2

@@ -1,15 +1,21 @@
-/* ---- Obsidian's colours from the palette (--nd-* from palettes.css) ---- */
+/* ---- Obsidian's colours from the palette (--nd-* from palettes.css, made by the plugin's tools/palettes.mjs) ----
+ * --nd-*  the palette, shared with the Neon Work plugin (the name comes from Neon Deck, which the plugin grew from)
+ * --nwt-* the theme's own values
+ * On body.theme-*: Obsidian sets its colours on .theme-dark / .theme-light, which a bare body rule would lose to. */
 body.theme-light,
 body.theme-dark {
-  --nwt-red: #c53c48;
-  --nwt-sel: color-mix(in srgb, var(--nd-accent) 24%, transparent);
-}
-body.theme-dark {
-  --nwt-red: #f0727b;
-}
-/* on body.theme-*: Obsidian sets these on .theme-dark / .theme-light, which a bare body rule would lose to */
-body.theme-light,
-body.theme-dark {
+  /* the theme's shared values: how strongly a colour tints what's under it, rounding, and the hover mix */
+  --nwt-tint-faint: 6%;
+  --nwt-tint-subtle: 9%;
+  --nwt-tint-soft: 14%;
+  --nwt-tint-medium: 22%;
+  --nwt-tint-strong: 42%;
+  --nwt-tint-bold: 60%;
+  --nwt-hover-mix: 18%; /* how much of the text colour a hovered control takes on */
+  --nwt-radius-bubble: var(--radius-l);
+  --nwt-radius-tail: var(--radius-s);
+  --nwt-sel: color-mix(in srgb, var(--nd-accent) var(--nwt-tint-medium), transparent);
+
   /* backgrounds and lines */
   --background-primary: var(--nd-bg);
   --background-primary-alt: var(--nd-surface);
@@ -18,14 +24,15 @@ body.theme-dark {
   --background-modifier-border: var(--nd-line);
   --background-modifier-border-hover: var(--nd-line-strong);
   --background-modifier-border-focus: var(--nd-accent);
-  --background-modifier-hover: color-mix(in srgb, var(--nd-text) 6%, transparent);
-  --background-modifier-active-hover: color-mix(in srgb, var(--nd-accent) 14%, transparent);
+  --background-modifier-hover: color-mix(in srgb, var(--nd-text) var(--nwt-tint-faint), transparent);
+  --background-modifier-active-hover: color-mix(in srgb, var(--nd-accent) var(--nwt-tint-soft), transparent);
   --background-modifier-form-field: var(--nd-surface2);
   --titlebar-background: var(--nd-bg2);
   --titlebar-background-focused: var(--nd-bg2);
   --tab-container-background: var(--nd-bg2);
   --ribbon-background: var(--nd-bg2);
   --status-bar-background: var(--nd-bg2);
+
   /* text */
   --text-normal: var(--nd-text);
   --text-muted: var(--nd-muted);
@@ -34,15 +41,36 @@ body.theme-dark {
   --text-accent-hover: var(--nd-text);
   --text-on-accent: var(--nd-on-accent);
   --text-selection: var(--nwt-sel);
-  --text-error: var(--nwt-red);
+  --text-highlight-bg: color-mix(in srgb, var(--nd-warn) var(--nwt-tint-strong), transparent);
+  --text-highlight-bg-active: color-mix(in srgb, var(--nd-warn) var(--nwt-tint-bold), transparent);
+  --text-error: var(--nd-danger);
   --text-warning: var(--nd-warn);
   --text-success: var(--nd-go);
+
+  /* Obsidian's named colours, from the palette: callouts, errors, code highlighting and the graph all use them
+   * (--accent-h / -s / -l come from palettes.css, so Obsidian's own accent shades match the palette too) */
+  --color-red: var(--nd-danger);
+  --color-red-rgb: var(--nwt-danger-rgb);
+  --color-orange: var(--nd-warn);
+  --color-orange-rgb: var(--nwt-warn-rgb);
+  --color-yellow: var(--nd-warn);
+  --color-yellow-rgb: var(--nwt-warn-rgb);
+  --color-green: var(--nd-go);
+  --color-green-rgb: var(--nwt-go-rgb);
+  --color-cyan: var(--nd-info);
+  --color-cyan-rgb: var(--nwt-info-rgb);
+  --color-blue: var(--nd-info);
+  --color-blue-rgb: var(--nwt-info-rgb);
+  --color-purple: var(--nd-accent);
+  --color-purple-rgb: var(--nwt-accent-rgb);
+
   /* controls */
   --interactive-accent: var(--nd-accent);
-  --interactive-accent-hover: color-mix(in srgb, var(--nd-accent) 85%, var(--nd-text));
+  --interactive-accent-hover: color-mix(in srgb, var(--nd-accent), var(--nd-text) var(--nwt-hover-mix));
   --interactive-normal: var(--nd-surface2);
-  --interactive-hover: color-mix(in srgb, var(--nd-surface2) 80%, var(--nd-text));
+  --interactive-hover: color-mix(in srgb, var(--nd-surface2), var(--nd-text) var(--nwt-hover-mix));
   --color-accent: var(--nd-accent);
+
   /* notes */
   --link-color: var(--nd-link);
   --link-color-hover: var(--nd-text);
@@ -54,12 +82,12 @@ body.theme-dark {
   --h4-color: var(--nd-muted);
   --h5-color: var(--nd-muted);
   --h6-color: var(--nd-faint);
-  --tag-background: color-mix(in srgb, var(--nd-accent) 12%, transparent);
-  --tag-background-hover: color-mix(in srgb, var(--nd-accent) 20%, transparent);
+  --tag-background: color-mix(in srgb, var(--nd-accent) var(--nwt-tint-soft), transparent);
+  --tag-background-hover: color-mix(in srgb, var(--nd-accent) var(--nwt-tint-medium), transparent);
   --tag-color: var(--nd-link);
   --tag-color-hover: var(--nd-text);
   --checkbox-color: var(--nd-go);
-  --checkbox-color-hover: var(--nd-go);
+  --checkbox-color-hover: color-mix(in srgb, var(--nd-go), var(--nd-text) var(--nwt-hover-mix));
   --checkbox-marker-color: var(--nd-on-go);
   --checkbox-border-color: var(--nd-muted);
   --checkbox-border-color-hover: var(--nd-text);
@@ -68,6 +96,15 @@ body.theme-dark {
   --code-background: var(--nd-surface2);
   --table-border-color: var(--nd-line);
   --table-header-background: var(--nd-surface2);
+
+  /* graph view */
+  --graph-text: var(--nd-text);
+  --graph-line: var(--nd-line-strong);
+  --graph-node: var(--nd-muted);
+  --graph-node-focused: var(--nd-accent);
+  --graph-node-unresolved: var(--nd-faint);
+  --graph-node-tag: var(--nd-go);
+  --graph-node-attachment: var(--nd-warn);
 }
 /* the active tab: a line in the accent colour */
 .workspace-tab-header.is-active {
