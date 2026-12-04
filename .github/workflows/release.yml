@@ -1,5 +1,6 @@
 # A pushed tag (1.0.0) makes the GitHub release Obsidian installs from: theme.css and manifest.json attached.
-# The tag must match manifest.json's version, and theme.css must be what tools/build.mjs makes from src/.
+# The tag must match manifest.json's version, theme.css must be what tools/build.mjs makes from src/, and the
+# theme's checks and tests must pass (the palettes can't be compared with the plugin's here: that's done locally).
 name: Release
 on:
   push:
@@ -10,14 +11,18 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 24
       - name: theme.css is built from src/
         run: |
           node tools/build.mjs
           git diff --exit-code theme.css
+      - name: Checks and tests
+        run: |
+          node tools/check.mjs
+          node --test test/*.test.mjs
       - name: The tag matches manifest.json
         run: test "$(node -p "require('./manifest.json').version")" = "$GITHUB_REF_NAME"
       - name: Release
