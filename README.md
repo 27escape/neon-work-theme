@@ -2,6 +2,13 @@
 
 The companion theme to the [Neon Work](https://github.com/27escape/neon-work-obsidian) plugin: one palette for the whole app and the plugin's dashboard, alternative checkboxes, speech bubbles, and a choice of layouts. It also works without the plugin.
 
+> [!NOTE]
+> **1.1.1:** softer light backgrounds in every palette (half the tint, contrast kept), matching the Neon Work plugin. See [the release notes](docs/release-notes/1.1.1.md).
+>
+> **1.1.0:** folder colours in the file explorer: names, blocks or off. See [the release notes](docs/release-notes/1.1.0.md).
+>
+> Earlier releases: see [all the releases on GitHub](https://github.com/27escape/neon-work-theme/releases), or the [release notes](docs/release-notes/) here.
+
 ![The Neon Work theme: alternative checkboxes and speech bubbles (Sandstone, Compact layout)](docs/screenshots/theme.png)
 
 ![With the Neon Work plugin: the dashboard in the same palette](docs/screenshots/dashboard.png)
