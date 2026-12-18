@@ -9,6 +9,10 @@ body.nwt-palette-harbour.theme-dark:not(#nwt), body.nd-theme-harbour.theme-dark:
   --nd-danger: #f66d67;
   --accent-h: 180; --accent-s: 79%; --accent-l: 41%;
   --nwt-accent-rgb: 22, 187, 188; --nwt-danger-rgb: 246, 109, 103; --nwt-warn-rgb: 232, 170, 78; --nwt-go-rgb: 131, 212, 148; --nwt-info-rgb: 121, 177, 224;
+  --nwt-c-red: #f66d67; --nwt-c-red-rgb: 246, 109, 103; --nwt-c-orange: #fe9c53; --nwt-c-orange-rgb: 254, 156, 83;
+  --nwt-c-yellow: #dab327; --nwt-c-yellow-rgb: 218, 179, 39; --nwt-c-green: #6dd17f; --nwt-c-green-rgb: 109, 209, 127;
+  --nwt-c-cyan: #1acfdf; --nwt-c-cyan-rgb: 26, 207, 223; --nwt-c-blue: #87bafd; --nwt-c-blue-rgb: 135, 186, 253;
+  --nwt-c-purple: #cca0fe; --nwt-c-purple-rgb: 204, 160, 254; --nwt-c-pink: #fe8dc5; --nwt-c-pink-rgb: 254, 141, 197;
   --nd-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.8); --nd-hi: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 body.nwt-palette-harbour.theme-light:not(#nwt), body.nd-theme-harbour.theme-light:not([class*="nwt-palette-"]), body.theme-light:not([class*="nd-theme-"]):not([class*="nwt-palette-"]) {
@@ -20,6 +24,10 @@ body.nwt-palette-harbour.theme-light:not(#nwt), body.nd-theme-harbour.theme-ligh
   --nd-danger: #a92227;
   --accent-h: 180; --accent-s: 99%; --accent-l: 25%;
   --nwt-accent-rgb: 1, 127, 127; --nwt-danger-rgb: 169, 34, 39; --nwt-warn-rgb: 133, 89, 10; --nwt-go-rgb: 49, 131, 73; --nwt-info-rgb: 44, 98, 141;
+  --nwt-c-red: #a92227; --nwt-c-red-rgb: 169, 34, 39; --nwt-c-orange: #cf6f19; --nwt-c-orange-rgb: 207, 111, 25;
+  --nwt-c-yellow: #a98904; --nwt-c-yellow-rgb: 169, 137, 4; --nwt-c-green: #3ca253; --nwt-c-green-rgb: 60, 162, 83;
+  --nwt-c-cyan: #159eab; --nwt-c-cyan-rgb: 21, 158, 171; --nwt-c-blue: #468de5; --nwt-c-blue-rgb: 70, 141, 229;
+  --nwt-c-purple: #a272d4; --nwt-c-purple-rgb: 162, 114, 212; --nwt-c-pink: #cd6199; --nwt-c-pink-rgb: 205, 97, 153;
   --nd-shadow: 0 8px 22px -16px rgba(4, 12, 18, 0.35); --nd-hi: inset 0 1px 0 rgba(255, 255, 255, 0.75);
 }
 /* Ember: charcoal, glowing orange, lime for done */
@@ -32,6 +40,10 @@ body.nwt-palette-ember.theme-dark:not(#nwt), body.nd-theme-ember.theme-dark:not(
   --nd-danger: #f66d67;
   --accent-h: 17; --accent-s: 90%; --accent-l: 63%;
   --nwt-accent-rgb: 245, 126, 77; --nwt-danger-rgb: 246, 109, 103; --nwt-warn-rgb: 218, 178, 73; --nwt-go-rgb: 164, 206, 107; --nwt-info-rgb: 103, 183, 214;
+  --nwt-c-red: #f66d67; --nwt-c-red-rgb: 246, 109, 103; --nwt-c-orange: #fe9c53; --nwt-c-orange-rgb: 254, 156, 83;
+  --nwt-c-yellow: #dab327; --nwt-c-yellow-rgb: 218, 179, 39; --nwt-c-green: #6dd17f; --nwt-c-green-rgb: 109, 209, 127;
+  --nwt-c-cyan: #1acfdf; --nwt-c-cyan-rgb: 26, 207, 223; --nwt-c-blue: #87bafd; --nwt-c-blue-rgb: 135, 186, 253;
+  --nwt-c-purple: #cca0fe; --nwt-c-purple-rgb: 204, 160, 254; --nwt-c-pink: #fe8dc5; --nwt-c-pink-rgb: 254, 141, 197;
   --nd-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.8); --nd-hi: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 body.nwt-palette-ember.theme-light:not(#nwt), body.nd-theme-ember.theme-light:not([class*="nwt-palette-"]) {
@@ -43,6 +55,10 @@ body.nwt-palette-ember.theme-light:not(#nwt), body.nd-theme-ember.theme-light:no
   --nd-danger: #a92227;
   --accent-h: 21; --accent-s: 93%; --accent-l: 37%;
   --nwt-accent-rgb: 183, 69, 6; --nwt-danger-rgb: 169, 34, 39; --nwt-warn-rgb: 123, 95, 1; --nwt-go-rgb: 90, 128, 19; --nwt-info-rgb: 3, 104, 132;
+  --nwt-c-red: #a92227; --nwt-c-red-rgb: 169, 34, 39; --nwt-c-orange: #cf6f19; --nwt-c-orange-rgb: 207, 111, 25;
+  --nwt-c-yellow: #a98904; --nwt-c-yellow-rgb: 169, 137, 4; --nwt-c-green: #3ca253; --nwt-c-green-rgb: 60, 162, 83;
+  --nwt-c-cyan: #159eab; --nwt-c-cyan-rgb: 21, 158, 171; --nwt-c-blue: #468de5; --nwt-c-blue-rgb: 70, 141, 229;
+  --nwt-c-purple: #a272d4; --nwt-c-purple-rgb: 162, 114, 212; --nwt-c-pink: #cd6199; --nwt-c-pink-rgb: 205, 97, 153;
   --nd-shadow: 0 8px 22px -16px rgba(15, 10, 8, 0.35); --nd-hi: inset 0 1px 0 rgba(255, 255, 255, 0.75);
 }
 /* Moss: soft green-grey, sage */
@@ -55,6 +71,10 @@ body.nwt-palette-moss.theme-dark:not(#nwt), body.nd-theme-moss.theme-dark:not([c
   --nd-danger: #f66d67;
   --accent-h: 132; --accent-s: 28%; --accent-l: 60%;
   --nwt-accent-rgb: 123, 181, 135; --nwt-danger-rgb: 246, 109, 103; --nwt-warn-rgb: 225, 175, 74; --nwt-go-rgb: 172, 203, 115; --nwt-info-rgb: 93, 187, 198;
+  --nwt-c-red: #f66d67; --nwt-c-red-rgb: 246, 109, 103; --nwt-c-orange: #fe9c53; --nwt-c-orange-rgb: 254, 156, 83;
+  --nwt-c-yellow: #dab327; --nwt-c-yellow-rgb: 218, 179, 39; --nwt-c-green: #6dd17f; --nwt-c-green-rgb: 109, 209, 127;
+  --nwt-c-cyan: #1acfdf; --nwt-c-cyan-rgb: 26, 207, 223; --nwt-c-blue: #87bafd; --nwt-c-blue-rgb: 135, 186, 253;
+  --nwt-c-purple: #cca0fe; --nwt-c-purple-rgb: 204, 160, 254; --nwt-c-pink: #fe8dc5; --nwt-c-pink-rgb: 254, 141, 197;
   --nd-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.8); --nd-hi: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 body.nwt-palette-moss.theme-light:not(#nwt), body.nd-theme-moss.theme-light:not([class*="nwt-palette-"]) {
@@ -66,6 +86,10 @@ body.nwt-palette-moss.theme-light:not(#nwt), body.nd-theme-moss.theme-light:not(
   --nd-danger: #a92227;
   --accent-h: 134; --accent-s: 29%; --accent-l: 38%;
   --nwt-accent-rgb: 69, 125, 82; --nwt-danger-rgb: 169, 34, 39; --nwt-warn-rgb: 128, 92, 3; --nwt-go-rgb: 98, 125, 35; --nwt-info-rgb: 16, 106, 114;
+  --nwt-c-red: #a92227; --nwt-c-red-rgb: 169, 34, 39; --nwt-c-orange: #cf6f19; --nwt-c-orange-rgb: 207, 111, 25;
+  --nwt-c-yellow: #a98904; --nwt-c-yellow-rgb: 169, 137, 4; --nwt-c-green: #3ca253; --nwt-c-green-rgb: 60, 162, 83;
+  --nwt-c-cyan: #159eab; --nwt-c-cyan-rgb: 21, 158, 171; --nwt-c-blue: #468de5; --nwt-c-blue-rgb: 70, 141, 229;
+  --nwt-c-purple: #a272d4; --nwt-c-purple-rgb: 162, 114, 212; --nwt-c-pink: #cd6199; --nwt-c-pink-rgb: 205, 97, 153;
   --nd-shadow: 0 8px 22px -16px rgba(7, 13, 8, 0.35); --nd-hi: inset 0 1px 0 rgba(255, 255, 255, 0.75);
 }
 /* Sandstone: warm paper, terracotta */
@@ -78,6 +102,10 @@ body.nwt-palette-sandstone.theme-dark:not(#nwt), body.nd-theme-sandstone.theme-d
   --nd-danger: #f66d67;
   --accent-h: 17; --accent-s: 69%; --accent-l: 65%;
   --nwt-accent-rgb: 227, 138, 103; --nwt-danger-rgb: 246, 109, 103; --nwt-warn-rgb: 221, 176, 73; --nwt-go-rgb: 148, 209, 134; --nwt-info-rgb: 116, 179, 222;
+  --nwt-c-red: #f66d67; --nwt-c-red-rgb: 246, 109, 103; --nwt-c-orange: #fe9c53; --nwt-c-orange-rgb: 254, 156, 83;
+  --nwt-c-yellow: #dab327; --nwt-c-yellow-rgb: 218, 179, 39; --nwt-c-green: #6dd17f; --nwt-c-green-rgb: 109, 209, 127;
+  --nwt-c-cyan: #1acfdf; --nwt-c-cyan-rgb: 26, 207, 223; --nwt-c-blue: #87bafd; --nwt-c-blue-rgb: 135, 186, 253;
+  --nwt-c-purple: #cca0fe; --nwt-c-purple-rgb: 204, 160, 254; --nwt-c-pink: #fe8dc5; --nwt-c-pink-rgb: 254, 141, 197;
   --nd-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.8); --nd-hi: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 body.nwt-palette-sandstone.theme-light:not(#nwt), body.nd-theme-sandstone.theme-light:not([class*="nwt-palette-"]) {
@@ -89,6 +117,10 @@ body.nwt-palette-sandstone.theme-light:not(#nwt), body.nd-theme-sandstone.theme-
   --nd-danger: #a92227;
   --accent-h: 17; --accent-s: 54%; --accent-l: 42%;
   --nwt-accent-rgb: 167, 84, 49; --nwt-danger-rgb: 169, 34, 39; --nwt-warn-rgb: 126, 94, 1; --nwt-go-rgb: 72, 130, 59; --nwt-info-rgb: 36, 100, 139;
+  --nwt-c-red: #a92227; --nwt-c-red-rgb: 169, 34, 39; --nwt-c-orange: #cf6f19; --nwt-c-orange-rgb: 207, 111, 25;
+  --nwt-c-yellow: #a98904; --nwt-c-yellow-rgb: 169, 137, 4; --nwt-c-green: #3ca253; --nwt-c-green-rgb: 60, 162, 83;
+  --nwt-c-cyan: #159eab; --nwt-c-cyan-rgb: 21, 158, 171; --nwt-c-blue: #468de5; --nwt-c-blue-rgb: 70, 141, 229;
+  --nwt-c-purple: #a272d4; --nwt-c-purple-rgb: 162, 114, 212; --nwt-c-pink: #cd6199; --nwt-c-pink-rgb: 205, 97, 153;
   --nd-shadow: 0 8px 22px -16px rgba(17, 9, 3, 0.35); --nd-hi: inset 0 1px 0 rgba(255, 255, 255, 0.75);
 }
 /* Dusk: violet night, magenta */
@@ -101,6 +133,10 @@ body.nwt-palette-dusk.theme-dark:not(#nwt), body.nd-theme-dusk.theme-dark:not([c
   --nd-danger: #f66d67;
   --accent-h: 312; --accent-s: 58%; --accent-l: 68%;
   --nwt-accent-rgb: 221, 126, 202; --nwt-danger-rgb: 246, 109, 103; --nwt-warn-rgb: 229, 172, 76; --nwt-go-rgb: 83, 216, 180; --nwt-info-rgb: 140, 171, 228;
+  --nwt-c-red: #f66d67; --nwt-c-red-rgb: 246, 109, 103; --nwt-c-orange: #fe9c53; --nwt-c-orange-rgb: 254, 156, 83;
+  --nwt-c-yellow: #dab327; --nwt-c-yellow-rgb: 218, 179, 39; --nwt-c-green: #6dd17f; --nwt-c-green-rgb: 109, 209, 127;
+  --nwt-c-cyan: #1acfdf; --nwt-c-cyan-rgb: 26, 207, 223; --nwt-c-blue: #87bafd; --nwt-c-blue-rgb: 135, 186, 253;
+  --nwt-c-purple: #cca0fe; --nwt-c-purple-rgb: 204, 160, 254; --nwt-c-pink: #fe8dc5; --nwt-c-pink-rgb: 254, 141, 197;
   --nd-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.8); --nd-hi: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 body.nwt-palette-dusk.theme-light:not(#nwt), body.nd-theme-dusk.theme-light:not([class*="nwt-palette-"]) {
@@ -112,6 +148,10 @@ body.nwt-palette-dusk.theme-light:not(#nwt), body.nd-theme-dusk.theme-light:not(
   --nd-danger: #a92227;
   --accent-h: 311; --accent-s: 39%; --accent-l: 45%;
   --nwt-accent-rgb: 161, 71, 145; --nwt-danger-rgb: 169, 34, 39; --nwt-warn-rgb: 131, 91, 6; --nwt-go-rgb: 10, 131, 105; --nwt-info-rgb: 65, 93, 144;
+  --nwt-c-red: #a92227; --nwt-c-red-rgb: 169, 34, 39; --nwt-c-orange: #cf6f19; --nwt-c-orange-rgb: 207, 111, 25;
+  --nwt-c-yellow: #a98904; --nwt-c-yellow-rgb: 169, 137, 4; --nwt-c-green: #3ca253; --nwt-c-green-rgb: 60, 162, 83;
+  --nwt-c-cyan: #159eab; --nwt-c-cyan-rgb: 21, 158, 171; --nwt-c-blue: #468de5; --nwt-c-blue-rgb: 70, 141, 229;
+  --nwt-c-purple: #a272d4; --nwt-c-purple-rgb: 162, 114, 212; --nwt-c-pink: #cd6199; --nwt-c-pink-rgb: 205, 97, 153;
   --nd-shadow: 0 8px 22px -16px rgba(10, 10, 20, 0.35); --nd-hi: inset 0 1px 0 rgba(255, 255, 255, 0.75);
 }
 /* Terminal: near black, phosphor green, monospaced headings */
@@ -127,6 +167,10 @@ body.nwt-palette-terminal.theme-dark:not(#nwt), body.nd-theme-terminal.theme-dar
   --nd-danger: #f66d67;
   --accent-h: 125; --accent-s: 46%; --accent-l: 54%;
   --nwt-accent-rgb: 84, 191, 92; --nwt-danger-rgb: 246, 109, 103; --nwt-warn-rgb: 209, 182, 74; --nwt-go-rgb: 192, 199, 76; --nwt-info-rgb: 95, 189, 183;
+  --nwt-c-red: #f66d67; --nwt-c-red-rgb: 246, 109, 103; --nwt-c-orange: #fe9c53; --nwt-c-orange-rgb: 254, 156, 83;
+  --nwt-c-yellow: #dab327; --nwt-c-yellow-rgb: 218, 179, 39; --nwt-c-green: #6dd17f; --nwt-c-green-rgb: 109, 209, 127;
+  --nwt-c-cyan: #1acfdf; --nwt-c-cyan-rgb: 26, 207, 223; --nwt-c-blue: #87bafd; --nwt-c-blue-rgb: 135, 186, 253;
+  --nwt-c-purple: #cca0fe; --nwt-c-purple-rgb: 204, 160, 254; --nwt-c-pink: #fe8dc5; --nwt-c-pink-rgb: 254, 141, 197;
   --nd-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.8); --nd-hi: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 body.nwt-palette-terminal.theme-light:not(#nwt), body.nd-theme-terminal.theme-light:not([class*="nwt-palette-"]) {
@@ -138,6 +182,10 @@ body.nwt-palette-terminal.theme-light:not(#nwt), body.nd-theme-terminal.theme-li
   --nd-danger: #a92227;
   --accent-h: 133; --accent-s: 85%; --accent-l: 28%;
   --nwt-accent-rgb: 11, 134, 37; --nwt-danger-rgb: 169, 34, 39; --nwt-warn-rgb: 118, 98, 2; --nwt-go-rgb: 117, 121, 8; --nwt-info-rgb: 4, 108, 104;
+  --nwt-c-red: #a92227; --nwt-c-red-rgb: 169, 34, 39; --nwt-c-orange: #cf6f19; --nwt-c-orange-rgb: 207, 111, 25;
+  --nwt-c-yellow: #a98904; --nwt-c-yellow-rgb: 169, 137, 4; --nwt-c-green: #3ca253; --nwt-c-green-rgb: 60, 162, 83;
+  --nwt-c-cyan: #159eab; --nwt-c-cyan-rgb: 21, 158, 171; --nwt-c-blue: #468de5; --nwt-c-blue-rgb: 70, 141, 229;
+  --nwt-c-purple: #a272d4; --nwt-c-purple-rgb: 162, 114, 212; --nwt-c-pink: #cd6199; --nwt-c-pink-rgb: 205, 97, 153;
   --nd-shadow: 0 8px 22px -16px rgba(9, 12, 9, 0.35); --nd-hi: inset 0 1px 0 rgba(255, 255, 255, 0.75);
 }
 /* Glacier: icy white and blue */
@@ -150,6 +198,10 @@ body.nwt-palette-glacier.theme-dark:not(#nwt), body.nd-theme-glacier.theme-dark:
   --nd-danger: #f66d67;
   --accent-h: 194; --accent-s: 64%; --accent-l: 55%;
   --nwt-accent-rgb: 69, 180, 214; --nwt-danger-rgb: 246, 109, 103; --nwt-warn-rgb: 227, 173, 75; --nwt-go-rgb: 82, 215, 193; --nwt-info-rgb: 132, 174, 227;
+  --nwt-c-red: #f66d67; --nwt-c-red-rgb: 246, 109, 103; --nwt-c-orange: #fe9c53; --nwt-c-orange-rgb: 254, 156, 83;
+  --nwt-c-yellow: #dab327; --nwt-c-yellow-rgb: 218, 179, 39; --nwt-c-green: #6dd17f; --nwt-c-green-rgb: 109, 209, 127;
+  --nwt-c-cyan: #1acfdf; --nwt-c-cyan-rgb: 26, 207, 223; --nwt-c-blue: #87bafd; --nwt-c-blue-rgb: 135, 186, 253;
+  --nwt-c-purple: #cca0fe; --nwt-c-purple-rgb: 204, 160, 254; --nwt-c-pink: #fe8dc5; --nwt-c-pink-rgb: 254, 141, 197;
   --nd-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.8); --nd-hi: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 body.nwt-palette-glacier.theme-light:not(#nwt), body.nd-theme-glacier.theme-light:not([class*="nwt-palette-"]) {
@@ -161,6 +213,10 @@ body.nwt-palette-glacier.theme-light:not(#nwt), body.nd-theme-glacier.theme-ligh
   --nd-danger: #a92227;
   --accent-h: 192; --accent-s: 89%; --accent-l: 31%;
   --nwt-accent-rgb: 8, 123, 151; --nwt-danger-rgb: 169, 34, 39; --nwt-warn-rgb: 129, 91, 4; --nwt-go-rgb: 18, 132, 116; --nwt-info-rgb: 57, 95, 143;
+  --nwt-c-red: #a92227; --nwt-c-red-rgb: 169, 34, 39; --nwt-c-orange: #cf6f19; --nwt-c-orange-rgb: 207, 111, 25;
+  --nwt-c-yellow: #a98904; --nwt-c-yellow-rgb: 169, 137, 4; --nwt-c-green: #3ca253; --nwt-c-green-rgb: 60, 162, 83;
+  --nwt-c-cyan: #159eab; --nwt-c-cyan-rgb: 21, 158, 171; --nwt-c-blue: #468de5; --nwt-c-blue-rgb: 70, 141, 229;
+  --nwt-c-purple: #a272d4; --nwt-c-purple-rgb: 162, 114, 212; --nwt-c-pink: #cd6199; --nwt-c-pink-rgb: 205, 97, 153;
   --nd-shadow: 0 8px 22px -16px rgba(6, 12, 15, 0.35); --nd-hi: inset 0 1px 0 rgba(255, 255, 255, 0.75);
 }
 /* Orchard: cream, apple red, leaf green */
@@ -173,6 +229,10 @@ body.nwt-palette-orchard.theme-dark:not(#nwt), body.nd-theme-orchard.theme-dark:
   --nd-danger: #f66d67;
   --accent-h: 357; --accent-s: 84%; --accent-l: 72%;
   --nwt-accent-rgb: 244, 122, 129; --nwt-danger-rgb: 246, 109, 103; --nwt-warn-rgb: 225, 175, 74; --nwt-go-rgb: 148, 209, 127; --nwt-info-rgb: 109, 181, 218;
+  --nwt-c-red: #f66d67; --nwt-c-red-rgb: 246, 109, 103; --nwt-c-orange: #fe9c53; --nwt-c-orange-rgb: 254, 156, 83;
+  --nwt-c-yellow: #dab327; --nwt-c-yellow-rgb: 218, 179, 39; --nwt-c-green: #6dd17f; --nwt-c-green-rgb: 109, 209, 127;
+  --nwt-c-cyan: #1acfdf; --nwt-c-cyan-rgb: 26, 207, 223; --nwt-c-blue: #87bafd; --nwt-c-blue-rgb: 135, 186, 253;
+  --nwt-c-purple: #cca0fe; --nwt-c-purple-rgb: 204, 160, 254; --nwt-c-pink: #fe8dc5; --nwt-c-pink-rgb: 254, 141, 197;
   --nd-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.8); --nd-hi: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 body.nwt-palette-orchard.theme-light:not(#nwt), body.nd-theme-orchard.theme-light:not([class*="nwt-palette-"]) {
@@ -184,6 +244,10 @@ body.nwt-palette-orchard.theme-light:not(#nwt), body.nd-theme-orchard.theme-ligh
   --nd-danger: #a92227;
   --accent-h: 354; --accent-s: 47%; --accent-l: 48%;
   --nwt-accent-rgb: 181, 65, 77; --nwt-danger-rgb: 169, 34, 39; --nwt-warn-rgb: 128, 92, 3; --nwt-go-rgb: 73, 130, 51; --nwt-info-rgb: 22, 102, 135;
+  --nwt-c-red: #a92227; --nwt-c-red-rgb: 169, 34, 39; --nwt-c-orange: #cf6f19; --nwt-c-orange-rgb: 207, 111, 25;
+  --nwt-c-yellow: #a98904; --nwt-c-yellow-rgb: 169, 137, 4; --nwt-c-green: #3ca253; --nwt-c-green-rgb: 60, 162, 83;
+  --nwt-c-cyan: #159eab; --nwt-c-cyan-rgb: 21, 158, 171; --nwt-c-blue: #468de5; --nwt-c-blue-rgb: 70, 141, 229;
+  --nwt-c-purple: #a272d4; --nwt-c-purple-rgb: 162, 114, 212; --nwt-c-pink: #cd6199; --nwt-c-pink-rgb: 205, 97, 153;
   --nd-shadow: 0 8px 22px -16px rgba(16, 9, 9, 0.35); --nd-hi: inset 0 1px 0 rgba(255, 255, 255, 0.75);
 }
 /* Neon: night city: hot pink and electric cyan */
@@ -196,6 +260,10 @@ body.nwt-palette-neon.theme-dark:not(#nwt), body.nd-theme-neon.theme-dark:not([c
   --nd-danger: #f66d67;
   --accent-h: 328; --accent-s: 91%; --accent-l: 69%;
   --nwt-accent-rgb: 248, 106, 181; --nwt-danger-rgb: 246, 109, 103; --nwt-warn-rgb: 209, 182, 74; --nwt-go-rgb: 23, 215, 223; --nwt-info-rgb: 132, 174, 227;
+  --nwt-c-red: #f66d67; --nwt-c-red-rgb: 246, 109, 103; --nwt-c-orange: #fe9c53; --nwt-c-orange-rgb: 254, 156, 83;
+  --nwt-c-yellow: #dab327; --nwt-c-yellow-rgb: 218, 179, 39; --nwt-c-green: #6dd17f; --nwt-c-green-rgb: 109, 209, 127;
+  --nwt-c-cyan: #1acfdf; --nwt-c-cyan-rgb: 26, 207, 223; --nwt-c-blue: #87bafd; --nwt-c-blue-rgb: 135, 186, 253;
+  --nwt-c-purple: #cca0fe; --nwt-c-purple-rgb: 204, 160, 254; --nwt-c-pink: #fe8dc5; --nwt-c-pink-rgb: 254, 141, 197;
   --nd-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.8); --nd-hi: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 body.nwt-palette-neon.theme-light:not(#nwt), body.nd-theme-neon.theme-light:not([class*="nwt-palette-"]) {
@@ -207,5 +275,9 @@ body.nwt-palette-neon.theme-light:not(#nwt), body.nd-theme-neon.theme-light:not(
   --nd-danger: #a92227;
   --accent-h: 325; --accent-s: 61%; --accent-l: 45%;
   --nwt-accent-rgb: 185, 45, 126; --nwt-danger-rgb: 169, 34, 39; --nwt-warn-rgb: 118, 98, 2; --nwt-go-rgb: 0, 130, 135; --nwt-info-rgb: 57, 95, 143;
+  --nwt-c-red: #a92227; --nwt-c-red-rgb: 169, 34, 39; --nwt-c-orange: #cf6f19; --nwt-c-orange-rgb: 207, 111, 25;
+  --nwt-c-yellow: #a98904; --nwt-c-yellow-rgb: 169, 137, 4; --nwt-c-green: #3ca253; --nwt-c-green-rgb: 60, 162, 83;
+  --nwt-c-cyan: #159eab; --nwt-c-cyan-rgb: 21, 158, 171; --nwt-c-blue: #468de5; --nwt-c-blue-rgb: 70, 141, 229;
+  --nwt-c-purple: #a272d4; --nwt-c-purple-rgb: 162, 114, 212; --nwt-c-pink: #cd6199; --nwt-c-pink-rgb: 205, 97, 153;
   --nd-shadow: 0 8px 22px -16px rgba(8, 11, 20, 0.35); --nd-hi: inset 0 1px 0 rgba(255, 255, 255, 0.75);
 }

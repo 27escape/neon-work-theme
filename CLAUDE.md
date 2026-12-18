@@ -21,7 +21,7 @@ Latest public release: **1.15.0** (2 November 2026). Last checked against: *not 
 
 ## Naming and shared values
 - `--nd-*` is the palette, shared with the plugin (the name comes from Neon Deck, which the plugin grew from); `--nwt-*` is the theme's own. Never write a colour, tint or rounding as a number in `src/` or `tools/build.mjs`: use the palette, `--nwt-tint-faint / -subtle / -soft / -medium / -strong / -bold`, `--nwt-hover-mix`, and Obsidian's `--radius-*`, `--size-*` and `--font-semibold`.
-- Obsidian's named colours (`--color-red`…, their `-rgb` forms for callouts) and `--accent-h/-s/-l` come from the palette; the red is the palette's `--nd-danger`, contrast-checked like the rest.
+- Obsidian's named colours (`--color-red` … `--color-pink`, their `-rgb` forms for callouts and highlights) are `--nwt-c-*` from `palettes.css`: each its own hue (`NAMED` in the plugin's `tools/palettes.mjs`), lightness checked against each palette's background; the red is the palette's `--nd-danger`. Never point them at the palette's roles (warn, info, accent): orange and yellow came out the same and purple was green in Moss. `--accent-h/-s/-l` come from the palette too.
 - Style Settings: setting ids (`nwt-palette`, `nwt-layout`, `nwt-folders`, `nwt-no-checkboxes`, `nwt-no-bubbles`) and their class names stay as they are, since changing them resets people's choices; heading ids are `nwt-heading-*`.
 - `SERIES` in `tools/build.mjs` is the ten colours used in turn by speech bubbles and folders.
 

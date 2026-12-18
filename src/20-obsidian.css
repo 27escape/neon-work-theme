@@ -47,22 +47,26 @@ body.theme-dark {
   --text-warning: var(--nd-warn);
   --text-success: var(--nd-go);
 
-  /* Obsidian's named colours, from the palette: callouts, errors, code highlighting and the graph all use them
-   * (--accent-h / -s / -l come from palettes.css, so Obsidian's own accent shades match the palette too) */
-  --color-red: var(--nd-danger);
-  --color-red-rgb: var(--nwt-danger-rgb);
-  --color-orange: var(--nd-warn);
-  --color-orange-rgb: var(--nwt-warn-rgb);
-  --color-yellow: var(--nd-warn);
-  --color-yellow-rgb: var(--nwt-warn-rgb);
-  --color-green: var(--nd-go);
-  --color-green-rgb: var(--nwt-go-rgb);
-  --color-cyan: var(--nd-info);
-  --color-cyan-rgb: var(--nwt-info-rgb);
-  --color-blue: var(--nd-info);
-  --color-blue-rgb: var(--nwt-info-rgb);
-  --color-purple: var(--nd-accent);
-  --color-purple-rgb: var(--nwt-accent-rgb);
+  /* Obsidian's named colours: highlight colours, callouts, code highlighting, tags and the graph use them. Each its own
+   * hue (palettes.css, from the plugin's tools/palettes.mjs: NAMED), so orange is orange and purple purple in every
+   * palette; red is the palette's danger red. (Until 1.1.3 they were the palette's roles: orange and yellow both its
+   * warning colour, purple its accent.) --accent-h / -s / -l come from palettes.css too, so Obsidian's accent shades match */
+  --color-red: var(--nwt-c-red);
+  --color-red-rgb: var(--nwt-c-red-rgb);
+  --color-orange: var(--nwt-c-orange);
+  --color-orange-rgb: var(--nwt-c-orange-rgb);
+  --color-yellow: var(--nwt-c-yellow);
+  --color-yellow-rgb: var(--nwt-c-yellow-rgb);
+  --color-green: var(--nwt-c-green);
+  --color-green-rgb: var(--nwt-c-green-rgb);
+  --color-cyan: var(--nwt-c-cyan);
+  --color-cyan-rgb: var(--nwt-c-cyan-rgb);
+  --color-blue: var(--nwt-c-blue);
+  --color-blue-rgb: var(--nwt-c-blue-rgb);
+  --color-purple: var(--nwt-c-purple);
+  --color-purple-rgb: var(--nwt-c-purple-rgb);
+  --color-pink: var(--nwt-c-pink);
+  --color-pink-rgb: var(--nwt-c-pink-rgb);
 
   /* controls */
   --interactive-accent: var(--nd-accent);
