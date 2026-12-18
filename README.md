@@ -3,9 +3,9 @@
 The companion theme to the [Neon Work](https://github.com/27escape/neon-work-obsidian) plugin: one palette for the whole app and the plugin's dashboard, alternative checkboxes, speech bubbles, and a choice of layouts. It also works without the plugin.
 
 > [!NOTE]
-> **1.1.2:** every palette a shade darker; callouts, highlights, the graph and errors follow the palette; a tidy-up of the theme's shared values, with checks for every release. See [the release notes](docs/release-notes/1.1.2.md).
+> **1.1.3:** Obsidian's named colours are the colours they say: in the highlight colour menu, callouts and tags, orange and yellow are no longer the same, and purple is purple in every palette. See [the release notes](docs/release-notes/1.1.3.md).
 >
-> **1.1.1:** softer light backgrounds in every palette (half the tint, contrast kept), matching the Neon Work plugin. See [the release notes](docs/release-notes/1.1.1.md).
+> **1.1.2:** every palette a shade darker; callouts, highlights, the graph and errors follow the palette; a tidy-up of the theme's shared values, with checks for every release. See [the release notes](docs/release-notes/1.1.2.md).
 >
 > Earlier releases: see [all the releases on GitHub](https://github.com/27escape/neon-work-theme/releases), or the [release notes](docs/release-notes/) here.
 
